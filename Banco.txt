@@ -1,0 +1,198 @@
+CREATE DATABASE chat;
+USE chat;
+
+CREATE TABLE pessoa(
+
+	id_pessoa 	INT(5) PRIMARY KEY NOT NULL AUTO_INCREMENT,
+	nome 		VARCHAR(25) NOT NULL
+
+);
+
+CREATE TABLE login(
+
+	id_login 		INT(5) PRIMARY KEY NOT NULL AUTO_INCREMENT,
+	usuario 		VARCHAR(25) NOT NULL UNIQUE,
+	senha 			VARCHAR(30) NOT NULL,
+    tipo_usuario	VARCHAR(20) NOT NULL,
+	id_pessoa		INT(5) NOT NULL	UNIQUE
+
+);
+
+CREATE TABLE mensagem(
+
+	id_mensagem 	INT(5) PRIMARY KEY NOT NULL AUTO_INCREMENT,
+	conteudo 		VARCHAR(200) NOT NULL
+
+);
+
+CREATE TABLE pessoa_mensagem(
+
+	id_pessoa_mensagem 		INT(5) PRIMARY KEY NOT NULL AUTO_INCREMENT,
+	estado 					VARCHAR(25) NOT NULL,
+	id_pessoa				INT(5) NOT NULL,
+	id_mensagem				INT(5) NOT NULL
+
+);
+
+ALTER TABLE login
+	ADD CONSTRAINT fk_id_pessoa_lg
+	FOREIGN KEY (id_pessoa)
+	REFERENCES pessoa(id_pessoa);
+
+ALTER TABLE pessoa_mensagem
+	ADD CONSTRAINT fk_id_pessoa_pms
+	FOREIGN KEY (id_pessoa)
+	REFERENCES pessoa(id_pessoa);
+
+ALTER TABLE pessoa_mensagem
+	ADD CONSTRAINT fk_id_mensagem_pms
+	FOREIGN KEY (id_mensagem)
+	REFERENCES mensagem(id_mensagem);
+
+
+CREATE VIEW mensagem_vw AS
+	SELECT ps.id_pessoa, ms.id_mensagem, ms.conteudo, pms.estado
+		FROM pessoa ps INNER JOIN pessoa_mensagem pms
+			ON ps.id_pessoa = pms.id_pessoa
+		INNER JOIN mensagem ms
+			ON ms.id_mensagem = pms.id_mensagem;
+
+
+
+/*Inserts na tabela pessoa*/
+
+
+INSERT INTO pessoa(nome)VALUES(
+"Adenor"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Alisson"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Eder"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Guilherme"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Danilo"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Rafael"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Rodrigo"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Vinicius"
+);
+
+INSERT INTO pessoa(nome)VALUES(
+"Fábio"
+);
+
+INSERT INTO pessoa(nome)
+VALUES(
+"Gabriel"
+);
+
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Adenor",
+"123",
+1,
+"admin"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Alisson",
+"123",
+2,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Eder",
+"123",
+3,
+"user"
+); 
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Guilherme",
+"123",
+4,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Danilo",
+"123",
+5,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Rafael",
+"123",
+6,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Rodrigo",
+"123",
+7,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Vinicius",
+"123",
+8,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Fábio",
+"123",
+9,
+"user"
+);
+
+INSERT INTO login(usuario, senha, id_pessoa,tipo_usuario)
+VALUES(
+"Gabriel",
+"123",
+10,
+"user"
+);
+
+INSERT INTO mensagem (conteudo)
+VALUES(
+"Mensagem Carregada do Banco de Dados"
+);
+
+INSERT INTO pessoa_mensagem (estado, id_pessoa, id_mensagem) 
+VALUES(
+"não visto", 
+1,
+1
+);
+
